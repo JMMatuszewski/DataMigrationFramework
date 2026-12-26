@@ -1,5 +1,13 @@
 # AI-assisted development record
 
+## Phase VI · Local API, dashboard and browser tests
+
+The owner authorized local implementation, Chromium installation, isolated mutations and read-only demonstration. Codex reviewed the repository at cdd7ad9, started the two stopped Compose services, provisioned only the temporary test database and captured read-only fingerprints. The initial fingerprint query needed an escaped SQL wildcard. The 97 existing tests passed in 49.62 s. That invocation already included new API files in coverage, so its 88% is not directly comparable with Phase V.
+
+Codex implemented the versioned API, HTTP-only dashboard, supervised subprocesses, test clients, browser page object and guides. During verification the test environment override was moved after launcher configuration. Streamlit startup stalled with a shutdown watcher reading standard input. A private temporary control directory now signals the UI, and the API drains on pipe closure. A screenshot locator matched a hidden USD grid cell and was refined to use the currency heading. A browser disconnect produced a Windows socket reset and a nonzero UI exit during one capture. A separate shutdown check exited both processes cleanly in 0.58 s.
+
+The first 113-test run passed in 165.99 s at 84%. AppTest initially attributed no statements to the dashboard file. Running the actual dashboard module from its in-process fixture retained the table assertions and measured dashboard execution directly. Browser server coverage is not merged. After an interrupted verification request the owner asked to retry. See [development status](DEVELOPMENT_STATUS.md) for final evidence, [test commands](PLAYWRIGHT_GUIDE.md) and [launcher instructions](DASHBOARD_GUIDE.md). No development mutations, commits or publication were authorized.
+
 ## 2026-12-26 · Phase V
 
 The owner authorized executable business examples, isolated testing, evidence generation and documentation. Codex reviewed the repository and protected data, moved the original isolated fixture to tests/conftest.py for shared discovery, added nine features with explicit bindings and created deterministic portfolios. Production logic and grants remained unchanged. Ruff found a long test SQL line, corrected by splitting the statement. No application defect was reproduced.

@@ -1,5 +1,13 @@
 # Development status
 
+## 2026-12-26 · Phase VI
+
+Started on clean main at cdd7ad994a88ad7d2eb862e4510ee5940d543d9d. The [local launcher](DASHBOARD_GUIDE.md), [17 HTTP operations](API_GUIDE.md), eight Streamlit pages and [web tests](PLAYWRIGHT_GUIDE.md) are implemented. The launcher was started in read-only mode on 8001 and 8501. GET checks returned 200 for health, overview, BDD evidence, OpenAPI and Swagger. Eight local screenshots are under reports/screenshots. Both PostgreSQL 17.12 services were healthy at 0003_reports without metadata differences. Python 3.13.0 and uv 0.13.15 passed lock, sync check and compatibility checks for 73 packages. Ruff lint and formatting passed.
+
+Final serial pytest run with coverage and reports/tests/phase-vi.xml passed 113 cases in 128.33 s, zero errors, failures or skips. This includes 39 unit, two SQLite, 15 PostgreSQL, 41 BDD, eight API and view tests, and eight Chromium cases. Coverage measured 1700 of 1860 package statements (91%) without merging service subprocesses. Two dependency deprecation warnings concern TestClient HTTPX support and the browser base_url fixture. No dependency changes were made.
+
+Before and after fingerprints matched for 12500 SQLite records, PostgreSQL populations 771/1027/6735, two migration runs, 7934 issues, two persisted reports, twelve reconciliation artifacts and the original BDD XML. Both historical snapshots remain NOT_VERIFIED. No disposable schemas, temporary source folders or owned service processes remained after tests. The subsequent read-only demonstration is separate from tests. The app is for trusted loopback use only. No commit, push or Phase VII work. Await owner approval.
+
 ## 2026-12-26 · Phase V
 
 Started on clean main at 7abe5cd363a47e0172b39b923c1d63c2ce741158. The original 56 tests passed in 17.04 s at 95% statement coverage. The [BDD guide](BDD_GUIDE.md) and [QA matrix](QA_TEST_STRATEGY.md) document all nine features. See [README](../README.md#executable-business-scenarios) for commands.

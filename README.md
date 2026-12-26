@@ -2,6 +2,18 @@
 
 Local synthetic banking demo without real banking integrations. Generate synthetic SQLite rows, migrate them to PostgreSQL and inspect run history and rejection counts.
 
+## Local application
+
+After Windows setup, use the protected demonstration to browse existing records.
+
+```powershell
+uv run python run.py --read-only
+```
+
+Open [Migration desk](http://127.0.0.1:8501), [Swagger UI](http://127.0.0.1:8001/docs) or [health](http://127.0.0.1:8001/api/v1/health). Ctrl+C stops the launcher. Omit --read-only only when intentionally enabling generation, migrations and reconciliation. Use trusted loopback access only. Both services run locally without authentication.
+
+Read the [API contract](docs/API_GUIDE.md), [dashboard walkthrough](docs/DASHBOARD_GUIDE.md) and [browser test setup](docs/PLAYWRIGHT_GUIDE.md). The full suite now requires local Chromium and the BDD XML evidence described there.
+
 ## Windows setup
 
 Use PowerShell at the repository root with CPython 3.13, uv and Docker Desktop (Linux containers). Select `.venv\Scripts\python.exe` in PyCharm. Unit tests work without Docker.

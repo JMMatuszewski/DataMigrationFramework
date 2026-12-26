@@ -1,4 +1,20 @@
-# Phase V QA strategy
+# Migration QA strategy
+
+## Phase VI extension
+
+The following local references supplement the Phase V matrix. All work uses real isolated stores. The browser suite in tests/e2e/test_dashboard.py covers one operator in Chromium. It does not measure concurrent throughput, cross-browser compatibility or production security.
+
+| Local reference | Test and level | Expected observation |
+|---|---|---|
+| Web 1 | test_workflow, test_issues, test_penny · API | Replay skips, evidence persists and one minor unit fails comparison. |
+| Web 2 | test_invalid, test_busy_and_storage, test_read_only · API | Reject invalid or competing requests, sanitize storage errors and prevent writes. |
+| Web 3 | test_evidence · API | Distinguish missing, malformed and outdated reports. |
+| Web 4 | test_dashboard_evidence · Streamlit AppTest and HTTP | Tables preserve financial values and unknown evidence stays unavailable. |
+| Web 5 | test_overview, test_generate, test_migration · browser | Show actual populations, enforce generation checks and commit expected rows. |
+| Web 6 | test_reconcile, test_finance, test_history · browser | Show validation, currency groups and associated audit entries. |
+| Web 7 | test_bdd, test_download · browser | Show expanded evidence and download the persisted JSON. |
+
+## Phase V QA strategy
 
 ## Objectives and levels
 

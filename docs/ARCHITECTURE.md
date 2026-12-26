@@ -99,7 +99,11 @@ Store immutable final report JSON in PostgreSQL with run ID, UTC boundaries, dur
 
 ## HTTP and dashboard
 
-Under /api/v1 use GET /health, /source/stats, /target/stats, /mappings, /migrations, /migrations/{id}, /migrations/{id}/reconciliation, /migrations/{id}/export?format=json|csv and /bdd-results. POST /datasets generates data, POST /validation performs a read-only preflight and POST /migrations executes a run. Use Pydantic schemas, 200 for reads and checks, 201 for creation, 404 unknown IDs, 409 busy or missing replacement confirmation, 422 invalid input, 500 unexpected errors with run ID when available and 503 unavailable dependencies.
+The implemented [Phase VI API contract](API_GUIDE.md) supersedes the earlier candidate names. The dashboard reads /api/v1/overview and summary routes via HTTPX. Source preflight is GET /validation. The only approved mapping is banking. Report downloads use reconciliation UUIDs and the six fixed export names. GET requests do not create missing reports.
+
+The synchronous FastAPI factory selects Settings and a restricted engine at startup. PostgreSQL session lock (1749235, 2) serializes API writers and preflight. Existing migration locking remains in place. Generation and reconciliation also acquire (1749235, 1) without changing migration history. Generation writes a temporary sibling dataset before publishing. Report metadata is saved before file export. Partial export failures leave discoverable report metadata.
+
+The launcher supplies explicit environment and ports. Test children receive the fixture path and schema name and verify ownership on each connection. Test exports stay next to the temporary source. The UI receives only HTTP responses for business data. Read-only mode denies POST before dispatch and disables corresponding controls.
 
 Dashboard shows statistics and latest results. Data Generator exposes size, seed, defect rate and replacement confirmation. Migration shows endpoints without credentials, mappings, action and results. Validation shows checks, rejected rows and differences. Migration History opens reports and exports. BDD Test Results reads actual pytest JUnit XML through the API with timestamp and missing or invalid artifact states.
 
