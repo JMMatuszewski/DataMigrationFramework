@@ -1,0 +1,35 @@
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: ${DMF_POSTGRES_DB:-dmf_dev}
+      POSTGRES_USER: dmf_dev_admin
+      POSTGRES_PASSWORD: ${DMF_ADMIN_PASSWORD:?Set a development bootstrap password}
+    ports:
+      - "127.0.0.1:${DMF_POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - dev_data:/var/lib/postgresql/data
+    healthcheck: &ready
+      test: ["CMD-SHELL", 'pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  postgres-test:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: ${DMF_TEST_POSTGRES_DB:-dmf_test}
+      POSTGRES_USER: dmf_test_admin
+      POSTGRES_PASSWORD: ${DMF_TEST_ADMIN_PASSWORD:?Set a test bootstrap password}
+    ports:
+      - "127.0.0.1:${DMF_TEST_POSTGRES_PORT:-5434}:5432"
+    networks: [testing]
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck: *ready
+
+networks:
+  testing:
+
+volumes:
+  dev_data:

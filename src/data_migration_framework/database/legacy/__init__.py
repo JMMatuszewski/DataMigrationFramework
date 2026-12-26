@@ -1,0 +1,1 @@
+"""Permissive SQLite source."""

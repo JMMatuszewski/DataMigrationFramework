@@ -1,0 +1,25 @@
+# AI-assisted development record
+
+## Phase II.12 · Repository preparation
+
+The owner approved index-only IDE cleanup and initial staging. Codex inspected Git history, origin and the candidate inventory, checked for local credentials and sensitive patterns, replaced machine-specific documentation paths and extended ignore rules. No application changes were requested.
+
+## 2026-12-26 · Phase II
+
+The owner reported installing Docker and WSL and approved database implementation, isolated test cleanup and empty-source generation. OpenAI Codex (GPT-6) inspected the repository, implemented roles, safety checks, schema, migrations, generator, CLI, tests and documentation, then ran the [README commands](../README.md). See [actual results](DEVELOPMENT_STATUS.md).
+
+The initial shell could not resolve docker. A session-only PATH adjustment reached Docker Desktop. A file creation attempt failed while adding the integration directory. Inspected disk and applied the missing SQLite test separately. Ruff fixed imports and formatting, and a long migration line was split. Initial 27 tests passed at 80% coverage. Added a CLI round-trip and overwrite-refusal test, reaching 28 passing tests and 92%. Used a transactional test schema for downgrade so neither service's public tables were dropped. No Phase III work.
+
+## 2026-12-26 · Phase I
+
+The owner accepted Phase 0 and authorized initialization only, including local installs and replacement of an empty .venv. OpenAI Codex (GPT-6) inspected the repository, found main already selected and verified the old environment had no installed packages. Codex configured packaging, dependencies, local ignores, settings, logging, Compose, tests and documentation. No manual authorship is claimed.
+
+The first uv pip check selected the base interpreter through UV_PYTHON. Repeated with the explicit project executable to verify all 73 packages. Ruff formatted one new file. Tests passed. Docker was unavailable and browser installation deferred. Git index hashes were compared before and after the IDE module filename changed. See [Phase I evidence](DEVELOPMENT_STATUS.md) for commands, results, versions and outstanding approvals.
+
+Record work by phase with date, tool and known model, prompt summary, decisions, changed paths, actual checks and results, errors and remedies, owner approvals and limitations. Distinguish plans from executions and manual review from automated tests. Omit secrets and unknown usage metrics. Link detailed status evidence. Label generated contributions accurately.
+
+## 2026-12-26 · Phase 0
+
+OpenAI Codex (GPT-6) assisted with repository inspection, environment checks, specification review and drafting the six documents named in the [plan](IMPLEMENTATION_PLAN.md). The owner requested documentation only, a reproducible synthetic banking migration demo and an explicit pause before Phase I. This request authorized Phase 0 only.
+
+Key decisions were to preserve the existing virtual environment, separate row and business identifiers, reject ambiguous duplicate groups, checkpoint committed loads and verify independently. See [architecture](ARCHITECTURE.md) and [verification record](DEVELOPMENT_STATUS.md). Docker commands failed discovery. Recorded the dependency gap without installing software. No application code or tests were produced or run.
