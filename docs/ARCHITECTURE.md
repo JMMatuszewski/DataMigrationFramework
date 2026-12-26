@@ -1,5 +1,11 @@
 # Architecture and decisions
 
+## Phase VII runtime boundaries
+
+[Demo Compose](DOCKER_GUIDE.md) runs separate one-shot key and provisioning commands before the shared non-root application image serves HTTP. The demo endpoint allowlist is demo-db:5432 with dmf_demo roles. Only verified provisioning sessions may use the maintenance and temporary bootstrap databases. The temporary grant compatibility name exists exclusively inside the demo cluster. Local test and development endpoint checks remain separate. The local launcher keeps its loopback checks. The demo API accepts the additional exact Host api for the HTTP-only dashboard.
+
+Read Phase III and IV implementation sections as authoritative for recovery and explicit reconciliation. The original checkpoint proposal below remains historical. Current tests create and later drop owned fixture schemas as described in Phase V.
+
 ## Phase V executable specifications
 
 The BDD suite lives in tests/bdd. Two pytest modules bind nine feature files explicitly using pytest-bdd scenarios(). The BDD conftest shares setup and common actions. Feature-specific steps live in the binding modules. support.py builds explicit source records and stores state on one Case per scenario. The scope of the report fixture is one scenario.

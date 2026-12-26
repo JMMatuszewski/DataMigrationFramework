@@ -1,0 +1,12 @@
+**
+!pyproject.toml
+!uv.lock
+!alembic.ini
+!migrations/env.py
+!migrations/versions/*.py
+!configs/migrations/*.yaml
+!configs/migrations/*.yml
+!src/data_migration_framework/**/*.py
+!tests/bdd/features/*.feature
+!scripts/demo.py
+!scripts/smoke.py

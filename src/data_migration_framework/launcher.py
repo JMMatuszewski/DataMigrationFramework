@@ -69,6 +69,7 @@ def services(
     if s.environment == "test":
         env["DMF_TEST_LEGACY_PATH"] = str(local_path(s))
     children = []
+    (ROOT / ".tmp").mkdir(exist_ok=True)
     control = TemporaryDirectory(dir=ROOT / ".tmp")
     env["DMF_CONTROL_DIR"] = control.name
     try:

@@ -6,8 +6,8 @@ from .engines import postgres_engine
 from .safety import endpoint
 
 
-def provision(s: Settings) -> None:
-    with postgres_engine(s, "admin").begin() as conn:
+def provision(s: Settings, *, bootstrap: bool = False) -> None:
+    with postgres_engine(s, "admin", bootstrap=bootstrap).begin() as conn:
         with conn.connection.driver_connection.cursor() as cursor:
             for role in ("runtime", "migrator"):
                 url = endpoint(s, role)
@@ -24,6 +24,8 @@ def provision(s: Settings) -> None:
                     cursor.execute(sql.SQL("GRANT CREATE ON SCHEMA public TO {}").format(name))
                     if s.environment == "test":
                         cursor.execute("GRANT CREATE ON DATABASE dmf_test TO dmf_test_migrator")
+    if bootstrap:
+        return  # Both logins are checked after the database rename.
     for role in ("runtime", "migrator"):
         with postgres_engine(s, role).connect():
             pass

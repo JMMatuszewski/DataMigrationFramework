@@ -1,6 +1,6 @@
 # Migration desk
 
-Start the two provisioned PostgreSQL services first. From the project root use one launcher command.
+Start the provisioned development PostgreSQL service first. The test service is needed only for testing. From the project root use one launcher command.
 
 ```powershell
 uv run python run.py --read-only

@@ -18,9 +18,14 @@ def sqlite_engine(s: Settings, output: Path | None = None, *, initialize: bool =
     return create_engine(URL.create("sqlite", database=str(path)), poolclass=NullPool)
 
 
-def postgres_engine(s: Settings, role: str = "runtime") -> Engine:
+def postgres_engine(s: Settings, role: str = "runtime", *, bootstrap: bool = False) -> Engine:
+    url = endpoint(s, role)
+    if bootstrap:
+        if s.environment != "demo" or role not in ("admin", "migrator"):
+            raise ValueError("Demo provisioning only")
+        url = url.set(database="dmf_dev")
     engine = create_engine(
-        endpoint(s, role),
+        url,
         poolclass=NullPool,
         hide_parameters=True,
         connect_args={"connect_timeout": 5, "options": "-c search_path=public"},
@@ -28,7 +33,7 @@ def postgres_engine(s: Settings, role: str = "runtime") -> Engine:
 
     @event.listens_for(engine, "engine_connect")
     def check(conn: Connection) -> None:
-        verify(conn, s, role)
+        verify(conn, s, role, bootstrap=bootstrap)
         conn.rollback()
 
     return engine

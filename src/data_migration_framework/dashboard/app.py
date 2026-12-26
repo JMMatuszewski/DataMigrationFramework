@@ -8,7 +8,8 @@ import pandas as pd
 import streamlit as st
 
 st.set_page_config(page_title="Migration desk", layout="wide")
-BASE = f"http://127.0.0.1:{int(os.getenv('DMF_API_PORT', '8001'))}/api/v1/"
+HOST = "api" if os.getenv("DMF_ENVIRONMENT") == "demo" else "127.0.0.1"
+BASE = f"http://{HOST}:{int(os.getenv('DMF_API_PORT', '8001'))}/api/v1/"
 OUTCOMES = ["inserted", "skipped", "rejected", "conflicts"]
 
 

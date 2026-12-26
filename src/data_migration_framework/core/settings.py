@@ -21,7 +21,7 @@ class Settings(BaseSettings):
     test_admin_password: SecretStr | None = Field(default=None, repr=False)
     migrator_password: SecretStr | None = Field(default=None, repr=False)
     test_migrator_password: SecretStr | None = Field(default=None, repr=False)
-    environment: Literal["development", "test"] = "development"
+    environment: Literal["development", "test", "demo"] = "development"
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"] = "INFO"
 
     legacy_path: Path = Path("data/legacy.sqlite3")

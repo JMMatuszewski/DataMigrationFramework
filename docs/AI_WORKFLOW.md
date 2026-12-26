@@ -1,5 +1,13 @@
 # AI-assisted development record
 
+## 2026-12-26 - Phase VII
+
+The owner authorized local implementation, isolated Docker builds, demo writes, test provisioning and cleanup. Codex checked git status, HEAD, commit count and git ls-remote, inspected fixture protections, hashed files with Get-FileHash and compared read-only SQL counts and ordered row digests. The first report query used report_id and was corrected to reconciliation_id. The baseline ran pytest with coverage and separate phase-vii-baseline.xml.
+
+Codex implemented the shared image, isolated provisioning, CI, tests, guides and captured synthetic browser views. The parser already locked through pytest-bdd became a direct dependency for API imports. Offline lock resolution lacked cached metadata. Online uv resolution changed only two root dependency references. An early build lacked the pending scripts. After adding them, internal HTTP returned 400 until the exact api hostname was allowed for demo only. A browser check initially counted two 650 values and was corrected after inspection showed the third was the inserted count. Screenshots were reviewed after waiting for tables.
+
+Commands and outcomes are recorded in [test setup](TESTING_GUIDE.md), [quick start](QUICK_START.md) and [status](DEVELOPMENT_STATUS.md). Both launcher modes used --check. Local BDD evidence used --junitxml=reports/tests/phase-vii-bdd.xml to preserve the original. Docker build context inspection used a BuildKit bind mount. PyYAML and containerized actionlint checked the workflow. The separate demo-vii-rehearsal project alone used down --volumes. The final read-only rehearsal confirmed the retained IDs and downloads. Repeated fingerprints matched. Git diff --check passed with a line-ending notice for uv.lock. Remaining work requires approval for Git operations, hosted validation and license attribution. No Phase VIII work.
+
 ## Phase VI · Local API, dashboard and browser tests
 
 The owner authorized local implementation, Chromium installation, isolated mutations and read-only demonstration. Codex reviewed the repository at cdd7ad9, started the two stopped Compose services, provisioned only the temporary test database and captured read-only fingerprints. The initial fingerprint query needed an escaped SQL wildcard. The 97 existing tests passed in 49.62 s. That invocation already included new API files in coverage, so its 88% is not directly comparable with Phase V.

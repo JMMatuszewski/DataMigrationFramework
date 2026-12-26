@@ -48,6 +48,8 @@ Run uv run pytest tests/api -q and uv run pytest tests/e2e -q. Accept when brows
 
 ## Phase VII — Documentation, Docker and CI/CD
 
+See [quick start](QUICK_START.md), [Docker](DOCKER_GUIDE.md), [CI](CI_CD_GUIDE.md) and [verification](DEVELOPMENT_STATUS.md). Local implementation and checks are complete. Hosted execution and any Git publication require separate authorization.
+
 Complete Dockerfile, Compose, local runner, README and GitHub Actions for locked setup, lint, isolated tests, coverage and browser smoke. Publish ports on loopback only. Write docs/ETL_GUIDE.md, docs/BDD_GUIDE.md, docs/GHERKIN_GUIDE.md, docs/TESTING_GUIDE.md, docs/MIGRATION_GUIDE.md and docs/DATA_RECONCILIATION_GUIDE.md with real symbols, paths and executable examples.
 
 Verify with docker compose config --quiet, docker compose build, docker compose up -d --wait on a dedicated demo project and uv run pytest -q with isolated test settings. Accept when documented startup and examples work from clean state and workflow steps pass locally. Report build, examples and CI evidence separately. Remote CI remains unverified until actually run.

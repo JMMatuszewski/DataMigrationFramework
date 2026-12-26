@@ -1,5 +1,9 @@
 # Migration QA strategy
 
+## Phase VII verification
+
+[Serial tests](TESTING_GUIDE.md) include three new isolation cases for endpoint rejection, credential scope, bootstrap refusal and paths. The [CI job](CI_CD_GUIDE.md) generates fresh BDD evidence before browser testing. A separate Linux Compose job verifies provisioning, HTTP health, 650 rows, one migration, one independent PASS report, downloads, persistence and three forbidden POSTs. Validate rendered demo counts in Chromium against the report as a separate review step. Distinguish application coverage from shell and image verification.
+
 ## Phase VI extension
 
 The following local references supplement the Phase V matrix. All work uses real isolated stores. The browser suite in tests/e2e/test_dashboard.py covers one operator in Chromium. It does not measure concurrent throughput, cross-browser compatibility or production security.

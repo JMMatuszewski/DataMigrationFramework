@@ -1,5 +1,21 @@
 # Development status
 
+## 2026-12-26 - Phase VII
+
+Local implementation verified on main starting at 80bc265. Review [startup](QUICK_START.md), [Docker](DOCKER_GUIDE.md), [CI](CI_CD_GUIDE.md) and [AI work](AI_WORKFLOW.md). The first GitHub-hosted run remains NOT_VERIFIED. MIT and attribution await owner approval. No publication.
+
+| Serial execution | Passed | Seconds | Package coverage |
+|---|---:|---:|---|
+| Baseline | 113 | 174.50 | 1700/1860 |
+| Final | 116 | 191.43 | 1726/1893 (91.18%) |
+| Separate BDD evidence | 41 | 52.85 | Unmeasured |
+
+Final breakdown is 42 unit, 17 integration, 41 BDD, eight API and view, eight Chromium. Two dependency deprecations remain. No failures or skips. Python 3.13.0, uv 0.13.15, 73 compatible packages, Ruff lint and formatting (86 files before the guides, 93 after), both launcher modes with --check and both local Alembic comparisons passed. Phase VII XML and coverage are under ignored reports/tests with phase-vii names.
+
+Docker Engine 29.10.2 and Compose 5.8.1 ran the [sample](MIGRATION_GUIDE.md). Run d40914fe-570f-4f44-b9dd-5cdce46e7c9d inserted 650 rows in 81 ms. Report da3172ba-928d-4e29-aff6-57d74e81b09d returned PASS and six downloads. Repeated seed and restart preserved IDs. All three POSTs returned 403 in read-only mode. Chromium showed matching totals and 17 Swagger operations. A separate fresh project completed the build and smoke sequence in 80.74 s before cleanup. The primary demo is stopped with five named volumes retained.
+
+Protected SQLite SHA-256 and 12500 rows, PostgreSQL content fingerprints (771/1027/6735 business rows, two runs, 7934 issues and two reports), twelve exports and original BDD XML matched. Original services were restored to stopped. No development data operations, revision edits or deployment.
+
 ## 2026-12-26 · Phase VI
 
 Started on clean main at cdd7ad994a88ad7d2eb862e4510ee5940d543d9d. The [local launcher](DASHBOARD_GUIDE.md), [17 HTTP operations](API_GUIDE.md), eight Streamlit pages and [web tests](PLAYWRIGHT_GUIDE.md) are implemented. The launcher was started in read-only mode on 8001 and 8501. GET checks returned 200 for health, overview, BDD evidence, OpenAPI and Swagger. Eight local screenshots are under reports/screenshots. Both PostgreSQL 17.12 services were healthy at 0003_reports without metadata differences. Python 3.13.0 and uv 0.13.15 passed lock, sync check and compatibility checks for 73 packages. Ruff lint and formatting passed.

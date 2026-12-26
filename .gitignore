@@ -28,6 +28,7 @@ htmlcov/
 /tmp/
 coverage.json
 !.env.example
+!.env.demo.example
 *.db*
 *.sqlite*
 /data/

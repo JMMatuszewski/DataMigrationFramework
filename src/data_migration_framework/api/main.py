@@ -55,7 +55,7 @@ FILES = (
 
 def scoped_engine(s: Settings, schema: str | None) -> Engine:
     engine = postgres_engine(s)
-    if s.environment == "development":
+    if s.environment in ("development", "demo"):
         if schema:
             raise ValueError("Unexpected testing schema")
         return engine
@@ -94,12 +94,15 @@ def create_app(
     path = local_path(s)
     root = path.parent / "reports" if s.environment == "test" else s.reports_dir.absolute()
     if root.resolve() != root or (
-        s.environment == "development" and not root.is_relative_to(ROOT / "reports")
+        s.environment in ("development", "demo") and not root.is_relative_to(ROOT / "reports")
     ):
         raise ValueError("Invalid reports directory")
     app = FastAPI(title=s.app_name, version=s.app_version)
     app.add_middleware(
-        TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost", "testserver"]
+        TrustedHostMiddleware,
+        allowed_hosts=["127.0.0.1", "localhost", "api"]
+        if s.environment == "demo"
+        else ["127.0.0.1", "localhost", "testserver"],
     )
     router = APIRouter(prefix="/api/v1")
 

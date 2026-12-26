@@ -1,0 +1,67 @@
+name: dmf-demo
+x-app: &app
+  image: dmf-app:local
+  pull_policy: never
+  networks: [desk]
+services:
+  keys:
+    <<: *app
+    build: .
+    command: [python, scripts/demo.py, keys]
+    volumes: [keys:/app/keys, runtime:/app/runtime]
+  demo-db:
+    image: postgres:17
+    networks: [desk]
+    depends_on:
+      keys: {condition: service_completed_successfully}
+    environment:
+      POSTGRES_DB: dmf_dev
+      POSTGRES_USER: dmf_demo_admin
+      POSTGRES_PASSWORD_FILE: /keys/admin
+    volumes: [pg:/var/lib/postgresql/data, keys:/keys:ro]
+    healthcheck:
+      test: [CMD, pg_isready, -h, "127.0.0.1", -U, dmf_demo_admin, -d, postgres]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  provision:
+    <<: *app
+    command: [python, scripts/demo.py, init]
+    depends_on:
+      demo-db: {condition: service_healthy}
+    volumes: [keys:/app/keys:ro, runtime:/app/runtime:ro]
+  api:
+    <<: *app
+    depends_on:
+      provision: {condition: service_completed_successfully}
+    environment:
+      DMF_READ_ONLY: ${DEMO_READ_ONLY:-1}
+    volumes: [runtime:/app/runtime:ro, source:/app/data, reports:/app/reports]
+    ports: ["127.0.0.1:28001:8001"]
+    stop_grace_period: 2m
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request as u; u.urlopen('http://127.0.0.1:8001/api/v1/health')"]
+      interval: 4s
+      timeout: 3s
+      retries: 20
+  dashboard:
+    <<: *app
+    depends_on:
+      api: {condition: service_healthy}
+    environment:
+      DMF_ENVIRONMENT: demo
+    command: [streamlit, run, src/data_migration_framework/dashboard/app.py, --server.address=0.0.0.0, --browser.serverAddress=127.0.0.1, --server.headless=true, --browser.gatherUsageStats=false, --server.fileWatcherType=none]
+    ports: ["127.0.0.1:28501:8501"]
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request as u; u.urlopen('http://127.0.0.1:8501/_stcore/health'); u.urlopen('http://api:8001/api/v1/health')"]
+      interval: 4s
+      timeout: 3s
+      retries: 20
+networks:
+  desk: {}
+volumes:
+  pg: {}
+  source: {}
+  reports: {}
+  keys: {}
+  runtime: {}

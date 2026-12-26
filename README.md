@@ -1,12 +1,75 @@
 # Data Migration & Validation Framework
 
-Local synthetic banking demo without real banking integrations. Generate synthetic SQLite rows, migrate them to PostgreSQL and inspect run history and rejection counts.
+How can a migration preserve the right records and amounts when legacy data contains duplicates, invalid dates or broken references? This Python project moves **synthetic banking data** from SQLite to PostgreSQL, records each decision and checks the result independently. It connects to no bank.
+
+[Quick start](docs/QUICK_START.md) | [Architecture](docs/ARCHITECTURE.md) | [Docker](docs/DOCKER_GUIDE.md) | [CI and evidence](docs/CI_CD_GUIDE.md)
+
+![Read-only dashboard after migrating 650 synthetic rows](docs/assets/dashboard.png)
+
+## Try the isolated demo
+
+Use PowerShell at the repository root with Docker Desktop running Linux containers. This first-use sequence generates 650 deterministic records, loads them once, reconciles, checks six downloads and switches to read-only mode. Ordinary startup never seeds. The seed command checks an existing sample without replacing it. For a populated installation see [read-only startup](docs/QUICK_START.md).
+
+```powershell
+$demo = @('--env-file', '.env.demo.example', '-f', 'compose.demo.yml')
+docker compose @demo config --quiet
+docker compose @demo build
+$env:DEMO_READ_ONLY = '0'
+docker compose @demo up -d --wait --wait-timeout 150
+docker compose @demo exec -T api python scripts/smoke.py seed
+$env:DEMO_READ_ONLY = '1'
+docker compose @demo up -d --wait --wait-timeout 150
+docker compose @demo exec -T api python scripts/smoke.py verify
+Start-Process http://127.0.0.1:28501
+Start-Process http://127.0.0.1:28001/docs
+# When finished
+docker compose @demo stop
+```
+
+Open **Migration History** to inspect the outcome and **Reports** to download JSON or CSV. The screenshot shows the real clean sample. To examine defect handling without changing it, run the [negative scenarios](docs/BDD_GUIDE.md) in the separate test environment.
+
+## How it works
+
+```mermaid
+flowchart LR
+  Browser --> UI[Streamlit]
+  UI -->|HTTPX| API[FastAPI]
+  API --> Generator[Faker and seeded defects]
+  Generator --> Legacy[(SQLite)]
+  API --> ETL
+  Legacy --> ETL[Map, validate and load]
+  ETL --> Target[(PostgreSQL and history)]
+  API --> Check[Independent reconciliation]
+  Legacy --> Check
+  Target --> Check
+  Check --> Target
+  Check --> Exports[JSON and CSV]
+```
+
+- **Transfer** processes customers before accounts and transactions. YAML mappings, domain rules and database constraints protect keys, dates and relationships. An identical replay skips matching rows. Changed values produce conflicts.
+- **Verification** reclassifies source rows, compares keys and fields, then checks balances and transaction totals separately for PLN, EUR and USD in integer minor units. Equal totals can hide offsetting errors. Historical target snapshots remain unverified.
+- **Interface** provides 17 [REST operations](docs/API_GUIDE.md) under `/api/v1` and eight [dashboard pages](docs/DASHBOARD_GUIDE.md) for generation, migration, validation, finance, history, reports, BDD and overview. [View Swagger](docs/assets/swagger.png).
+
+## Project map and stack
+
+| Location | Responsibility |
+|---|---|
+| src/data_migration_framework | Python 3.13, SQLAlchemy, psycopg, Pydantic, ETL, reconciliation, FastAPI and Streamlit with pandas |
+| configs/migrations and migrations | Banking mapping and Alembic revisions |
+| tests | pytest units, real database integration, pytest-bdd, API, Streamlit AppTest and Chromium |
+| scripts and run.py | Local credentials, isolated demo commands and supervised local launch |
+| .github/workflows and docs | CI definitions, walkthroughs and verification history |
+
+The [CI workflow](.github/workflows/ci.yml) checks the lock, compatibility, Ruff, serial tests and 85% package coverage. A separate job builds and exercises the containers. First hosted execution is pending. No image publishing or deployment is configured.
+
+This is an AI-assisted educational portfolio project for one trusted local operator. Requests are synchronous. There is no authentication, TLS, regulatory assessment or production integration. Use only synthetic records and loopback ports. **License pending**. MIT is proposed subject to owner approval and attribution. See [dependency notes](docs/CI_CD_GUIDE.md#license-review).
 
 ## Local application
 
-After Windows setup, use the protected demonstration to browse existing records.
+After local setup, start PostgreSQL and browse existing records.
 
 ```powershell
+docker compose up -d --wait postgres
 uv run python run.py --read-only
 ```
 
@@ -66,7 +129,7 @@ Use --output for a new SQLite path under data/ (test paths under .tmp/tests/). C
 
 ## Run the migration
 
-After upgrading both targets to 0003_reports and preparing the source, run from the project root. On this development installation the source already exists and has been migrated. Repeating the run adds audit history and skips identical records. Replace the example UUIDs with IDs returned by your own runs.
+After upgrading the selected target to 0003_reports and preparing the source, run from the project root. Repeating the run adds audit history and skips identical records. Replace the example UUIDs with IDs returned by your own runs.
 
 ```powershell
 uv run python -m data_migration_framework.migration run --target development --mapping banking --batch-size 500
@@ -94,6 +157,18 @@ Use --target test for isolated test data. Auto scope checks the complete dedicat
 
 ## Executable business scenarios
 
+From [the replay feature](tests/bdd/features/idempotency.feature), the second transfer must preserve the first result.
+
+```gherkin
+Scenario: Replaying an unchanged file retains values and both audit entries
+  Given two independent customer portfolios
+  When the bank records are migrated
+  Then the run records 6 inserts, 0 skips, 0 rejections and 0 conflicts
+  When the same records are migrated again
+  Then the run records 0 inserts, 6 skips, 0 rejections and 0 conflicts
+  And the original business values and both run entries are intact
+```
+
 Follow the PostgreSQL setup above before running BDD. These tests use small SQLite files and disposable schemas on the test service. They do not require a populated development dataset. Keep execution serial. The [BDD guide](docs/BDD_GUIDE.md) walks through an example and the [QA strategy](docs/QA_TEST_STRATEGY.md) maps each declaration to its expected behavior.
 
 ```powershell
@@ -103,14 +178,14 @@ uv run pytest tests/bdd -m smoke -v
 uv run pytest tests/bdd -m financial -v
 uv run pytest tests/bdd -m negative -v
 uv run pytest -m bdd -v
-uv run pytest tests/bdd --junitxml=reports/tests/bdd-results.xml -v
+if (!(Test-Path reports/tests/bdd-results.xml)) { uv run pytest tests/bdd --junitxml=reports/tests/bdd-results.xml -v }
 ```
 
-The final command runs all BDD cases and writes the actual JUnit result under ignored reports/tests/. Selections overlap. Only count the complete run once. Use [development status](docs/DEVELOPMENT_STATUS.md) for measured results.
+When the evidence file is absent the final command runs all BDD cases and writes the actual JUnit result under ignored reports/tests/. Selections overlap. Only count the complete run once. Use [development status](docs/DEVELOPMENT_STATUS.md) for measured results.
 
 ## Verification
 
-Run the PostgreSQL tests and full suite only after provisioning. Missing infrastructure fails the tests.
+Follow [test setup](docs/TESTING_GUIDE.md) for Chromium and BDD evidence before running these commands with postgres-test provisioned and running. Missing infrastructure fails the tests.
 
 ```powershell
 uv run ruff check .
