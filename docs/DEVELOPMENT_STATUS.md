@@ -1,5 +1,23 @@
 # Development status
 
+## 2026-12-26 · Phase III
+
+Owner accepted the initial GitHub baseline 2c8ce0a5ed74ad61dfb69de3c86347a325bf7efe on main. Initial tree clean, 28 tests passing. Both empty PostgreSQL 17.12 targets advanced from 0001_banking to 0002_history with Alembic upgrade head. Both current revisions match heads and both check commands reported no new operations. Docker Compose services healthy. Final test public business counts remained zero.
+
+The [README CLI](../README.md#run-the-migration) ran twice on the original seed-42 demo using banking and batch size 500. Both runs completed_with_issues, with zero conflicts. The first inserted 8,533 and skipped zero. The second inserted zero and skipped 8,533. Ordered target row hashes and complete issue tuples matched across runs. PostgreSQL constraints were validated and relationship and date checks passed.
+
+| Entity | Source | First inserts / replay skips | Rejected each run |
+| --- | ---: | ---: | ---: |
+| Customers | 1000 | 771 | 229 |
+| Accounts | 1500 | 1027 | 473 |
+| Transactions | 10000 | 6735 | 3265 |
+
+First 78dd6210-f1ab-4681-bf5e-d997147d97ad took 1176 ms. Replay 341df317-a5ca-4a1c-8379-74a0ab1ccc87 took 632 ms. Each has 3,967 issues, comprising blocked_parent 3,379, orphan 188, duplicate_id 58 and 57 each for invalid_account_status, invalid_currency, invalid_date, invalid_email, invalid_money and required. Direct edits can affect unchanged dependents.
+
+SQLite before and after matched at 1,257,472 bytes, modified 2026-12-26T11:25:33.7052408Z, SHA-256 0c6d308cdb19336c51b6bdd8840574d60bd93b688c89eda1687f976e057bcdf9.
+
+Python 3.13.0, uv 0.13.15. uv lock --check and uv sync --locked passed. Ruff check and format --check passed. pytest unit 34, SQLite 2, real PostgreSQL including ETL 9. Full suite 45 passed, zero skips. Coverage 94% (697/738 statements). The source snapshot and target comparisons are in memory. Keep the same source, mapping, history and populated target available for Phase IV independent reconciliation after owner approval.
+
 ## Phase II.12 · Initial commit preparation
 
 Phase II accepted. The owner authorized removing IDE entries from the index and staging reviewed project files only. The existing origin is configured. Commit and push require separate approval.

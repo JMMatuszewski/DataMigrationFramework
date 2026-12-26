@@ -1,0 +1,1 @@
+"""Persistent insert-only migrations."""

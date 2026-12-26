@@ -1,4 +1,5 @@
 from datetime import date, datetime
+from uuid import UUID
 
 from sqlalchemy import (
     BigInteger,
@@ -8,11 +9,46 @@ from sqlalchemy import (
     ForeignKeyConstraint,
     UniqueConstraint,
 )
+from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 
 class Base(DeclarativeBase):
     pass
+
+
+class Run(Base):
+    __tablename__ = "migration_runs"
+    run_id: Mapped[UUID] = mapped_column(primary_key=True)
+    started: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True)
+    finished: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    duration_ms: Mapped[int | None] = mapped_column(BigInteger)
+    source: Mapped[str]
+    target: Mapped[str]
+    mapping: Mapped[str]
+    fingerprint: Mapped[str]
+    status: Mapped[str]
+    counts: Mapped[dict] = mapped_column(JSONB)
+    error: Mapped[str | None]
+    __table_args__ = (
+        CheckConstraint(
+            """status IN ('running','completed',
+    'completed_with_issues','failed')""",
+            name="run_status",
+        ),
+    )
+
+
+class Issue(Base):
+    __tablename__ = "migration_issues"
+    run_id: Mapped[UUID] = mapped_column(ForeignKey("migration_runs.run_id"), primary_key=True)
+    entity: Mapped[str] = mapped_column(primary_key=True)
+    row_id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
+    business_id: Mapped[str | None]
+    outcome: Mapped[str]
+    code: Mapped[str] = mapped_column(index=True)
+    message: Mapped[str]
+    __table_args__ = (CheckConstraint("outcome IN ('rejected','conflicts')", name="issue_kind"),)
 
 
 class Customer(Base):

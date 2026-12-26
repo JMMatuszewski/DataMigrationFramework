@@ -1,0 +1,37 @@
+order: [customers, accounts, transactions]
+required: true
+maps:
+  customer_status: {A: active, I: inactive}
+  account_status: {A: active, C: closed}
+  transaction_status: {P: posted, N: pending}
+  account_type: {checking: checking, savings: savings}
+  transaction_type: {credit: credit, debit: debit}
+fields:
+  customers:
+    customer_id: [client_no, identifier]
+    first_name: [full_name, given]
+    last_name: [full_name, surname]
+    email: [mail, email]
+    phone: [phone, text]
+    date_of_birth: [birth_text, date]
+    country: [nation, upper]
+    status: [state_code, customer_status]
+    created_on: [created_text, date]
+  accounts:
+    account_id: [acct_no, identifier]
+    customer_id: [client_no, identifier]
+    account_number: [account_number, identifier]
+    account_type: [kind, account_type]
+    balance_minor: [balance_text, money]
+    currency: [ccy, currency]
+    status: [state_code, account_status]
+    created_on: [opened_text, date]
+  transactions:
+    transaction_id: [txn_no, identifier]
+    account_id: [acct_no, identifier]
+    amount_minor: [amount_text, money]
+    currency: [ccy, currency]
+    transaction_type: [direction, transaction_type]
+    occurred_at: [booked_text, timestamp]
+    description: [memo, text]
+    status: [state_code, transaction_status]

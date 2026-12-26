@@ -1,5 +1,15 @@
 # Architecture and decisions
 
+## Phase III implementation and boundaries
+
+The CLI selects the banking profile and explicit environment. A SafeLoader subclass rejects duplicate keys. Mapping validation checks processing order, required targets, allowed source columns, code domains and transform compatibility before any target writes. A content digest identifies the mapping. SQLite mode=ro and an explicit read transaction provide a stable ordered snapshot. Do not edit the source or run external writers during migration. The file fingerprint assumes the project's ordinary SQLite journal mode.
+
+The restricted runtime session takes a nonblocking PostgreSQL advisory lock across commits. NullPool closes the session and releases the lock. The initial committed migration_runs row stores UUID, source, target, mapping digest, fingerprint and start. Under the lock, any abandoned running entry is marked failed. A second transaction commits business inserts, migration_issues and final run counts together. A load exception rolls back all inserts, then records failure separately with zero inserted. A disconnected database may leave running status until the next lock holder recovers it. The CLI excludes secrets and record values from diagnostics.
+
+Each issue has a composite key (run_id, entity, row_id), normalized business ID when usable, outcome, code and diagnostic. Record one primary reason per row. Indexes support time and reason lookups. Runtime gets SELECT/INSERT on both audit tables and UPDATE only on completion columns of migration_runs. Business grants remain SELECT/INSERT. Revision 0002_history adds this schema without changing 0001_banking.
+
+Phase III completion statuses describe load outcomes. The awaiting_reconciliation checkpoint and subsequent independent verification described below are Phase IV design. No reconciliation is implied by load completion.
+
 ## Phase II implementation
 
 SQLite tables customers, accounts and transactions use SQLAlchemy Core metadata. The mapping below also carries phone → phone, customer created_text → created_on, account_number → account_number and transaction state_code → status (P posted, N pending). SQLite initialization accepts the expected schema or creates tables in an empty database. Generation checks for existing rows under BEGIN IMMEDIATE and refuses replacement.

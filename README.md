@@ -1,6 +1,6 @@
 # Data Migration & Validation Framework
 
-Local synthetic banking demo without real banking integrations. Phase II provides generation and database inspection. Target tables stay empty until the later ETL phase.
+Local synthetic banking demo without real banking integrations. Generate synthetic SQLite rows, migrate them to PostgreSQL and inspect run history and rejection counts.
 
 ## Windows setup
 
@@ -52,6 +52,21 @@ uv run python -m data_migration_framework.database source --target development
 
 Use --output for a new SQLite path under data/ (test paths under .tmp/tests/). Counts include edits. Provide at least one account per customer. Rate is a fraction from zero to one. Options --currencies, --account-types, --transaction-types, --customer-statuses, --account-statuses and --transaction-statuses accept comma-separated subsets of the [generator defaults](src/data_migration_framework/generator/__init__.py). See [architecture](docs/ARCHITECTURE.md) for defect semantics.
 
+## Run the migration
+
+After upgrading both targets to 0002_history and preparing the source, run from the project root. On this development installation the source already exists and has been migrated. Repeating the run adds audit history and skips identical records. Replace the example UUIDs with IDs returned by your own runs.
+
+```powershell
+uv run python -m data_migration_framework.migration run --target development --mapping banking --batch-size 500
+uv run python -m data_migration_framework.migration history --target development
+uv run python -m data_migration_framework.migration show --target development --run-id 78dd6210-f1ab-4681-bf5e-d997147d97ad
+uv run python -m data_migration_framework.migration rejections --target development --run-id 341df317-a5ca-4a1c-8379-74a0ab1ccc87
+```
+
+Use --target test for the separate configured test SQLite file and PostgreSQL service. The CLI emits JSON. Exit 0 includes completed_with_issues, 1 indicates failure, 2 invalid CLI usage or unknown run, and 3 a busy target. Rejection statistics include distinct conflict codes. For every completed entity, source = inserted + skipped + rejected + conflicts. A failed load reports zero committed inserts and labels remaining unprocessed or rolled-back rows uncommitted.
+
+The [mapping](configs/migrations/banking.yaml) defines required fields, code maps and transformations. See the [ETL guide](docs/ETL_GUIDE.md) for a walkthrough and the [development record](docs/DEVELOPMENT_STATUS.md) for measured outcomes.
+
 ## Verification
 
 Run the PostgreSQL tests and full suite only after provisioning. Missing infrastructure fails the tests.
@@ -61,6 +76,7 @@ uv run ruff check .
 uv run ruff format --check .
 uv run pytest tests/integration/test_sqlite.py -q
 uv run pytest tests/integration/test_postgres.py -q
+uv run pytest tests/integration/test_postgres.py tests/integration/test_migration.py -q
 uv run pytest -q
 uv run pytest --cov=data_migration_framework --cov-report=term-missing -q
 ```
