@@ -28,7 +28,11 @@ Local validation used PyYAML, actionlint, Windows quality and test commands and 
 Get-Content .github/workflows/ci.yml -Raw | docker run --rm -i --network none rhysd/actionlint:latest -
 ```
 
-GitHub-hosted execution, runner installation and artifact upload remain NOT_VERIFIED until an authorized remote run.
+## Hosted verification
+
+[First push run 52017670136](https://github.com/JMMatuszewski/DataMigrationFramework/actions/runs/52017670136) on 6d3af6d failed. Docker verification passed in 81 seconds. The tests job took 108 seconds and successfully uploaded test-evidence. The standalone BDD selection passed all 41 cases. The full suite recorded 109 passes and seven Chromium setup errors at 91.18% coverage. Coverage alone cannot establish browser readiness.
+
+The [launcher diagnosis](PLAYWRIGHT_GUIDE.md#linux-port-reuse) explains the correction. For each new push check the [CI runs](https://github.com/JMMatuszewski/DataMigrationFramework/actions/workflows/ci.yml) for the exact commit. Require both jobs to pass. Verify the artifact digest, all eight browser cases, nine Linux launcher cases, full suite XML and coverage XML. Local verification cannot certify the next hosted run.
 
 ## License review
 

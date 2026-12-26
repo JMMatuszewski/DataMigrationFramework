@@ -1,5 +1,15 @@
 # AI-assisted development record
 
+## 2026-12-26 - Phase VII.1 and VII.2
+
+The owner authorized the Phase VII publication and then a single corrective commit and push. Codex inspected the failed push run and its digest-verified artifact 17939790397. Seven browser fixtures failed on launcher.py line 57 with errno 98. The original remote socket table was unavailable.
+
+Codex reproduced the same one pass and seven setup errors in 7.52 s using the unmodified checkout in a temporary Linux runner. Its private PostgreSQL 17 tmpfs service used a loopback relay on 5434 to preserve the test allowlist. The slim runner required libatomic1 for the Playwright installer. No host dependency changed. A server-first close produced Linux TCP state 06 and a failed plain bind. Reuse succeeded. The original browser run also left TIME_WAIT entries on 18501 without a listener.
+
+Codex changed only the temporary launcher bind on Linux and added tests for release, active listeners, socket options, closed connections and five safety refusals. The workflow, subprocess supervision and database checks stayed intact. After 41 BDD passes generated fresh browser evidence, uv run pytest tests/unit/test_launcher.py tests/e2e -q passed 17 in 36.65 s with the fix. Full serial pytest with package coverage and the 85% gate ran on both platforms. See [measurements](DEVELOPMENT_STATUS.md) and ignored reports/tests/phase-vii-2 XML files.
+
+Verification included uv lock --check, uv sync --locked --check, uv pip check, Ruff, git diff --check, Alembic current and check, run.py --read-only --check, demo Compose build and scripts/smoke.py verify. Temporary Linux containers and their network were removed. The retained demo was never seeded. Hosted results must be checked against the new commit after pushing.
+
 ## 2026-12-26 - Phase VII
 
 The owner authorized local implementation, isolated Docker builds, demo writes, test provisioning and cleanup. Codex checked git status, HEAD, commit count and git ls-remote, inspected fixture protections, hashed files with Get-FileHash and compared read-only SQL counts and ordered row digests. The first report query used report_id and was corrected to reconciliation_id. The baseline ran pytest with coverage and separate phase-vii-baseline.xml.

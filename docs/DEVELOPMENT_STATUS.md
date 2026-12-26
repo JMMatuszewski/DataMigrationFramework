@@ -1,5 +1,13 @@
 # Development status
 
+## 2026-12-26 - Phase VII.2 launcher verification
+
+Phase VII.1 published 6d3af6d. [Run 52017670136](https://github.com/JMMatuszewski/DataMigrationFramework/actions/runs/52017670136) passed Docker verification and failed the test job with seven Chromium setup errors, 109 passes and 91.18% coverage. The original archive remains under ignored reports/tests/phase-vii-1-ci/52017670136.
+
+The [Linux probe correction](PLAYWRIGHT_GUIDE.md#linux-port-reuse) adds nine regression cases. Both local JUnit inventories include all 116 original cases, including eight passing Chromium tests. Windows Python 3.13.0 passed 124 in 201.24 s with only the new Linux TIME_WAIT case skipped and 1731/1897 statements covered (91.25%). Linux Python 3.13.18 passed 125 in 91.05 s with 1732/1897 covered (91.30%). The two existing dependency warnings remain.
+
+Lock, sync, package compatibility, Ruff, both Alembic comparisons, local read-only startup and shutdown, image rebuild and retained read-only demo verification passed. Ordered PostgreSQL content, SQLite, report files and earlier evidence matched before and after. All project containers were returned to stopped. At the pre-push checkpoint the corrective commit still requires [hosted verification](CI_CD_GUIDE.md#hosted-verification).
+
 ## 2026-12-26 - Phase VII
 
 Local implementation verified on main starting at 80bc265. Review [startup](QUICK_START.md), [Docker](DOCKER_GUIDE.md), [CI](CI_CD_GUIDE.md) and [AI work](AI_WORKFLOW.md). The first GitHub-hosted run remains NOT_VERIFIED. MIT and attribution await owner approval. No publication.

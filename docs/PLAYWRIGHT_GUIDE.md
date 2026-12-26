@@ -35,6 +35,14 @@ def test_reconcile(page: Page, migrated):
 
 The migrated fixture builds two synthetic customers, three accounts and four payments through the test API. It then invokes a real migration. The browser submits the reconciliation, checks two distinct statuses and verifies the API associates the persisted report with the right run. Run this journey with `uv run pytest tests/e2e -k test_reconcile -v`.
 
+## Linux port reuse
+
+The API drains on pipe closure. The dashboard watcher signals shutdown when the launcher removes the control directory. The launcher waits for each child and reaps it even on timeout. A completed process can leave a TCP connection in TIME_WAIT. On Linux, inspect local ports 18001 and 18501 with `ss -tan` if available. A LISTEN entry indicates a live listener. Investigate its owner before taking any action.
+
+The temporary loopback [probe](../src/data_migration_framework/launcher.py) sets SO_REUSEADDR on Linux to match Streamlit and the asyncio bind used by Uvicorn. An active listener still blocks the probe. Windows retains the original plain bind because address reuse can permit a second bind to a live endpoint. The probe releases the socket before launch, so a later bind can still fail if another process claims the port.
+
+Run `uv run pytest tests/unit/test_launcher.py -q -rs` for the nine cases. Only the server-first close regression requires Linux. It uses a real connection on an ephemeral port and waits for EOF. After [test setup](TESTING_GUIDE.md), repeat with `uv run pytest tests/unit/test_launcher.py tests/e2e -q` to exercise all eight supervised Chromium journeys serially.
+
 ## Isolation and diagnosis
 
 [The shared fixture](../tests/conftest.py) verifies identities and creates a temporary directory and a new PostgreSQL schema. The [launcher](../src/data_migration_framework/launcher.py) passes explicit environment, fixture name, SQLite path and ports to the children. PostgreSQL connections recheck the schema and owner after runtime identity verification. Only setup and teardown use fixture privileges. On exit both child processes are reaped before schema ownership is checked and the fixture is dropped.

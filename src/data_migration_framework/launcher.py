@@ -16,6 +16,15 @@ from .database.safety import ROOT, local_path
 HOST = "127.0.0.1"
 
 
+def check_port(port: int) -> None:
+    with socket.socket() as sock:
+        # Match Linux server binds after shutdown while TCP is in TIME_WAIT.
+        # Windows reuse can allow binding over a live listener.
+        if sys.platform == "linux":
+            sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        sock.bind((HOST, port))
+
+
 def ready(
     child: subprocess.Popen, url: str, environment: str | None = None, read_only: bool = False
 ) -> None:
@@ -53,8 +62,7 @@ def services(
         }:
             raise ValueError("Dedicated test ports and schema required")
     for port in (s.api_port, s.dashboard_port):
-        with socket.socket() as sock:
-            sock.bind((HOST, port))
+        check_port(port)
     api = f"http://{HOST}:{s.api_port}"
     ui = f"http://{HOST}:{s.dashboard_port}"
     env = os.environ.copy()

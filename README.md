@@ -60,7 +60,7 @@ flowchart LR
 | scripts and run.py | Local credentials, isolated demo commands and supervised local launch |
 | .github/workflows and docs | CI definitions, walkthroughs and verification history |
 
-The [CI workflow](.github/workflows/ci.yml) checks the lock, compatibility, Ruff, serial tests and 85% package coverage. A separate job builds and exercises the containers. First hosted execution is pending. No image publishing or deployment is configured.
+The [CI workflow](.github/workflows/ci.yml) checks the lock, compatibility, Ruff, serial tests and 85% package coverage. A separate job builds and exercises the containers. See [hosted results and failure diagnosis](docs/CI_CD_GUIDE.md#hosted-verification). No image publishing or deployment is configured.
 
 This is an AI-assisted educational portfolio project for one trusted local operator. Requests are synchronous. There is no authentication, TLS, regulatory assessment or production integration. Use only synthetic records and loopback ports. **License pending**. MIT is proposed subject to owner approval and attribution. See [dependency notes](docs/CI_CD_GUIDE.md#license-review).
 
