@@ -1,5 +1,11 @@
 # AI-assisted development record
 
+## 2026-12-26 · Phase V
+
+The owner authorized executable business examples, isolated testing, evidence generation and documentation. Codex reviewed the repository and protected data, moved the original isolated fixture to tests/conftest.py for shared discovery, added nine features with explicit bindings and created deterministic portfolios. Production logic and grants remained unchanged. Ruff found a long test SQL line, corrected by splitting the statement. No application defect was reproduced.
+
+Codex ran the [README commands](../README.md#executable-business-scenarios), focused suites, the single clean reconciliation node, idempotency selection and financial/negative intersection. The last three passed 1, 1 and 3 cases respectively. A Gherkin parser and XML comparison verified expanded scenario names against collection. [Measured results](DEVELOPMENT_STATUS.md) include all 97 tests, 95% coverage and read-only preservation evidence. Scope excludes commits, publication and Phase VI work.
+
 ## 2026-12-26 · Phase IV
 
 The owner approved independent verification and report persistence without changing existing development data. Codex inspected baseline files and role grants, captured six fingerprints, implemented independent reference checks and exports, and added 0003_reports for the architecture's immutable report JSON. The shared disposable fixture moved to tests/integration/conftest.py. Test-only schema owners introduced controlled errors including one-cent changes and forged audit evidence.

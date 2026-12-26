@@ -80,6 +80,22 @@ uv run python -m data_migration_framework.reconciliation --target development sh
 
 Use --target test for isolated test data. Auto scope checks the complete dedicated target for one input lineage. Select --scope source when unrelated pre-existing rows are allowed, or --scope full for strict inventory comparison. Exit codes are 0 PASS, 1 FAIL, 2 invalid arguments, 3 NOT_VERIFIED and 4 ERROR. The [reconciliation guide](docs/RECONCILIATION_GUIDE.md) explains the independent rules and why historical snapshots remain unverified. Read [measured results](docs/DEVELOPMENT_STATUS.md) for the example UUIDs.
 
+## Executable business scenarios
+
+Follow the PostgreSQL setup above before running BDD. These tests use small SQLite files and disposable schemas on the test service. They do not require a populated development dataset. Keep execution serial. The [BDD guide](docs/BDD_GUIDE.md) walks through an example and the [QA strategy](docs/QA_TEST_STRATEGY.md) maps each declaration to its expected behavior.
+
+```powershell
+uv run pytest tests/bdd --collect-only -q
+uv run pytest tests/bdd -v
+uv run pytest tests/bdd -m smoke -v
+uv run pytest tests/bdd -m financial -v
+uv run pytest tests/bdd -m negative -v
+uv run pytest -m bdd -v
+uv run pytest tests/bdd --junitxml=reports/tests/bdd-results.xml -v
+```
+
+The final command runs all BDD cases and writes the actual JUnit result under ignored reports/tests/. Selections overlap. Only count the complete run once. Use [development status](docs/DEVELOPMENT_STATUS.md) for measured results.
+
 ## Verification
 
 Run the PostgreSQL tests and full suite only after provisioning. Missing infrastructure fails the tests.

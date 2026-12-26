@@ -1,5 +1,13 @@
 # Architecture and decisions
 
+## Phase V executable specifications
+
+The BDD suite lives in tests/bdd. Two pytest modules bind nine feature files explicitly using pytest-bdd scenarios(). The BDD conftest shares setup and common actions. Feature-specific steps live in the binding modules. support.py builds explicit source records and stores state on one Case per scenario. The scope of the report fixture is one scenario.
+
+The original function-scoped isolated fixture moved from tests/integration/conftest.py to tests/conftest.py so BDD and integration tests use the same path guards, role verification, per-case schema upgrade and owner-checked cleanup. Cases run serially against the test service. The test-only schema owner introduces deliberate differences. Business operations still use restricted runtime privileges. The rollback test triggers a real PostgreSQL error after observing inserted accounts. No production service or privilege change was needed.
+
+Scenario exports are removed with their temporary directory. The cross-run evidence is pytest JUnit XML at reports/tests/bdd-results.xml. This replaces the earlier planning example reports/bdd.xml. See the [QA matrix](QA_TEST_STRATEGY.md) for coverage boundaries.
+
 ## Phase IV implementation
 
 Reconciliation is an explicit post-load operation. It leaves existing migration status and issues unchanged. The earlier automatic checkpoint design below remains a future integration option. Revision 0003_reports adds reconciliation_reports with a UUID key, indexed migration foreign key, UTC creation time and versioned JSONB payload. Runtime roles have only INSERT and SELECT on it. Export follows persistence so a failed filesystem write does not erase the stored report.

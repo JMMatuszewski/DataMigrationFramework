@@ -1,3 +1,5 @@
+"""Function-scoped SQLite and PostgreSQL isolation for integration and BDD tests."""
+
 from argparse import Namespace
 from tempfile import TemporaryDirectory
 from uuid import uuid4

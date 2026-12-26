@@ -1,0 +1,1 @@
+"""Executable banking examples."""

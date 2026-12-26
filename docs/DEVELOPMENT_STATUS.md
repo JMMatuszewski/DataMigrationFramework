@@ -1,5 +1,28 @@
 # Development status
 
+## 2026-12-26 · Phase V
+
+Started on clean main at 7abe5cd363a47e0172b39b923c1d63c2ce741158. The original 56 tests passed in 17.04 s at 95% statement coverage. The [BDD guide](BDD_GUIDE.md) and [QA matrix](QA_TEST_STRATEGY.md) document all nine features. See [README](../README.md#executable-business-scenarios) for commands.
+
+| Selection | Passed | Seconds |
+| --- | ---: | ---: |
+| Existing unit | 39 | 1.44 |
+| Existing SQLite | 2 | 1.21 |
+| Existing PostgreSQL and cross-database | 15 | 10.05 |
+| tests/bdd -v | 41 | 29.15 |
+| tests/bdd -m smoke | 5 | 3.42 |
+| tests/bdd -m financial | 9 | 7.57 |
+| tests/bdd -m negative | 29 | 20.32 |
+| Repository-wide -m bdd | 41 | 27.91 |
+| JUnit run | 41 | 29.405 |
+| Full suite with coverage | 97 | 46.30 |
+
+Collection found 41 cases in 0.09 s. The 21 declarations include 14 ordinary scenarios and 7 outlines with 27 Examples rows. Parsed Gherkin case multiplicities matched the 41 unique collected and executed names in reports/tests/bdd-results.xml. Zero failures, errors or skips. Marker selections overlap. Coverage 95% (1,201 of 1,261 production statements). Ruff lint and formatting passed. No dependency changes, Python 3.13.0, pytest-bdd 9.0.1 and 73 compatible packages. Both PostgreSQL 17.12 services were healthy at 0003_reports. No metadata drift.
+
+The six Phase IV data fingerprints above matched before and after Phase V. The two persisted reports also matched (SHA-256 59bc2913bafdfdf04a4f7f0475bc383cbb5ad02a18fbd3106e5c52e02c6cebd8) and the twelve original artifact hashes had the same combined digest (13a0a0031e505bc89d1ca83e83b9a1b442168eedf59506bd9502408cb62d535d). Zero fixture schemas and zero entries under .tmp/tests after testing. No development run or report was created. Historical target snapshots remain NOT_VERIFIED.
+
+Phase V.1 and Phase VI await explicit owner approval. The BDD XML is ignored local evidence and needs regeneration on a fresh checkout. No browser, API or CI behavior was exercised.
+
 ## 2026-12-26 · Phase IV
 
 Baseline main 5cdbdc3a283c9afeaccde01c39d1ea477f4f7776 was clean with 45 passing tests. Both healthy PostgreSQL 17.12 services advanced from 0002_history to 0003_reports. Alembic heads, current and check agreed for both environments. Runtime report privileges are SELECT and INSERT. No development ETL run occurred.
