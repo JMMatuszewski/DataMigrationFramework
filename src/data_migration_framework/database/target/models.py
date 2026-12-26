@@ -39,6 +39,14 @@ class Run(Base):
     )
 
 
+class ReconciliationReport(Base):
+    __tablename__ = "reconciliation_reports"
+    reconciliation_id: Mapped[UUID] = mapped_column(primary_key=True)
+    run_id: Mapped[UUID] = mapped_column(ForeignKey("migration_runs.run_id"), index=True)
+    created: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    payload: Mapped[dict] = mapped_column(JSONB)
+
+
 class Issue(Base):
     __tablename__ = "migration_issues"
     run_id: Mapped[UUID] = mapped_column(ForeignKey("migration_runs.run_id"), primary_key=True)

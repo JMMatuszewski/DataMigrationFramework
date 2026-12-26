@@ -54,7 +54,7 @@ Use --output for a new SQLite path under data/ (test paths under .tmp/tests/). C
 
 ## Run the migration
 
-After upgrading both targets to 0002_history and preparing the source, run from the project root. On this development installation the source already exists and has been migrated. Repeating the run adds audit history and skips identical records. Replace the example UUIDs with IDs returned by your own runs.
+After upgrading both targets to 0003_reports and preparing the source, run from the project root. On this development installation the source already exists and has been migrated. Repeating the run adds audit history and skips identical records. Replace the example UUIDs with IDs returned by your own runs.
 
 ```powershell
 uv run python -m data_migration_framework.migration run --target development --mapping banking --batch-size 500
@@ -67,6 +67,19 @@ Use --target test for the separate configured test SQLite file and PostgreSQL se
 
 The [mapping](configs/migrations/banking.yaml) defines required fields, code maps and transformations. See the [ETL guide](docs/ETL_GUIDE.md) for a walkthrough and the [development record](docs/DEVELOPMENT_STATUS.md) for measured outcomes.
 
+## Reconciliation
+
+Use an existing migration ID from history. These operations read the SQLite source, PostgreSQL business tables and audit history. Each run appends a report to reconciliation_reports and exports JSON and five CSVs under reports/<migration UUID>/<reconciliation UUID>/. No migration rerun is necessary.
+
+```powershell
+uv run python -m data_migration_framework.reconciliation --target development run --run-id 78dd6210-f1ab-4681-bf5e-d997147d97ad --mapping banking --scope auto
+uv run python -m data_migration_framework.reconciliation --target development run --run-id 341df317-a5ca-4a1c-8379-74a0ab1ccc87 --mapping banking --scope auto
+uv run python -m data_migration_framework.reconciliation --target development show --id b51b8241-c0ee-48b2-9c3a-8ecddb27c09f
+uv run python -m data_migration_framework.reconciliation --target development show --id 9d87854e-c956-4bb6-8da5-5d34c5106704
+```
+
+Use --target test for isolated test data. Auto scope checks the complete dedicated target for one input lineage. Select --scope source when unrelated pre-existing rows are allowed, or --scope full for strict inventory comparison. Exit codes are 0 PASS, 1 FAIL, 2 invalid arguments, 3 NOT_VERIFIED and 4 ERROR. The [reconciliation guide](docs/RECONCILIATION_GUIDE.md) explains the independent rules and why historical snapshots remain unverified. Read [measured results](docs/DEVELOPMENT_STATUS.md) for the example UUIDs.
+
 ## Verification
 
 Run the PostgreSQL tests and full suite only after provisioning. Missing infrastructure fails the tests.
@@ -76,7 +89,7 @@ uv run ruff check .
 uv run ruff format --check .
 uv run pytest tests/integration/test_sqlite.py -q
 uv run pytest tests/integration/test_postgres.py -q
-uv run pytest tests/integration/test_postgres.py tests/integration/test_migration.py -q
+uv run pytest tests/integration/test_postgres.py tests/integration/test_migration.py tests/integration/test_reconciliation.py -q
 uv run pytest -q
 uv run pytest --cov=data_migration_framework --cov-report=term-missing -q
 ```

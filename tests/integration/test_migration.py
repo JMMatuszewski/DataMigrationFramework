@@ -1,19 +1,13 @@
-from argparse import Namespace
 from hashlib import sha256
-from tempfile import TemporaryDirectory
-from uuid import uuid4
 
 import pytest
-from alembic import command
-from alembic.config import Config as Alembic
-from sqlalchemy import event, select, text, update
+from sqlalchemy import event, select, update
 from sqlalchemy.exc import ProgrammingError
 
-from data_migration_framework.core.settings import Settings
-from data_migration_framework.database.engines import postgres_engine, sqlite_engine
+from data_migration_framework.database.engines import sqlite_engine
 from data_migration_framework.database.legacy.models import customers, transactions
 from data_migration_framework.database.legacy.storage import counts
-from data_migration_framework.database.safety import ROOT, local_path, verify
+from data_migration_framework.database.safety import local_path
 from data_migration_framework.database.target.models import Account, Customer, Transaction
 from data_migration_framework.generator import Config, generate
 from data_migration_framework.migration.manager import migrate
@@ -57,49 +51,6 @@ def test_cli_history_and_contention(isolated, monkeypatch, capsys):
     assert json.loads(invoke("rejections", "--run-id", run["run_id"])[1]) == {}
     code, output = invoke("run", "--batch-size", "0")
     assert code == 1 and json.loads(output)["status"] == "failed"
-
-
-@pytest.fixture
-def isolated():
-    root = ROOT / ".tmp/tests"
-    assert root.resolve() == root
-    root.mkdir(exist_ok=True, parents=True)
-    with TemporaryDirectory(dir=root) as folder:
-        path = ROOT / folder / "source.sqlite3"
-        s = Settings(environment="test", test_legacy_path=path)
-        assert s.environment == "test" and local_path(s) == path
-        admin = postgres_engine(s, "migrator")
-        engine = postgres_engine(s)
-        schema = "fixture_" + uuid4().hex
-        with admin.begin() as conn:
-            verify(conn, s, "migrator")
-            conn.exec_driver_sql(f"CREATE SCHEMA {schema}")
-            conn.exec_driver_sql(f"GRANT USAGE ON SCHEMA {schema} TO dmf_test")
-            conn.exec_driver_sql(f"SET LOCAL search_path TO {schema}")
-            cfg = Alembic("alembic.ini", cmd_opts=Namespace(x=["target=test"]))
-            cfg.attributes["connection"] = conn
-            command.upgrade(cfg, "head")
-
-        @event.listens_for(engine, "engine_connect")
-        def select_fixture(conn):
-            conn.exec_driver_sql(f"SET search_path TO {schema}")
-            assert conn.scalar(text("select current_schema()")) == schema
-            conn.commit()
-
-        try:
-            yield s, engine
-        finally:
-            assert s.environment == "test" and local_path(s) == path
-            with admin.begin() as conn:
-                verify(conn, s, "migrator")
-                owner = conn.scalar(
-                    text("""select pg_get_userbyid(nspowner)
-                    from pg_namespace where nspname=:schema"""),
-                    {"schema": schema},
-                )
-                if owner != "dmf_test_migrator":
-                    raise RuntimeError("Unknown schema owner")
-                conn.exec_driver_sql(f"DROP SCHEMA {schema} CASCADE")
 
 
 def seed(s):

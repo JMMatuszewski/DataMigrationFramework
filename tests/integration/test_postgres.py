@@ -29,7 +29,7 @@ def test_schema_and_roundtrip(settings):
         with conn.begin():
             verify(conn, settings, "migrator")
             assert conn.scalar(text("select current_database()")) == "dmf_test"
-            assert MigrationContext.configure(conn).get_current_revision() == "0002_history"
+            assert MigrationContext.configure(conn).get_current_revision() == "0003_reports"
             inspector = inspect(conn)
             assert set(inspector.get_table_names()) == set(Base.metadata.tables) | {
                 "alembic_version"
@@ -55,6 +55,8 @@ def test_schema_and_roundtrip(settings):
             cfg.attributes["connection"] = conn
             command.upgrade(cfg, "0001_banking")
             assert MigrationContext.configure(conn).get_current_revision() == "0001_banking"
+            command.upgrade(cfg, "0002_history")
+            assert MigrationContext.configure(conn).get_current_revision() == "0002_history"
             command.upgrade(cfg, "head")
             assert set(inspect(conn).get_table_names(schema=schema)) == set(
                 Base.metadata.tables
@@ -63,11 +65,11 @@ def test_schema_and_roundtrip(settings):
             command.downgrade(cfg, "base")
             assert inspect(conn).get_table_names(schema=schema) == ["alembic_version"]
             command.upgrade(cfg, "head")
-            assert MigrationContext.configure(conn).get_current_revision() == "0002_history"
+            assert MigrationContext.configure(conn).get_current_revision() == "0003_reports"
             verify(conn, settings, "migrator")
             tx.rollback()
         assert not inspect(conn).has_schema(schema)
-        assert MigrationContext.configure(conn).get_current_revision() == "0002_history"
+        assert MigrationContext.configure(conn).get_current_revision() == "0003_reports"
 
 
 def test_isolation_runtime_permissions(settings):

@@ -1,5 +1,13 @@
 # Architecture and decisions
 
+## Phase IV implementation
+
+Reconciliation is an explicit post-load operation. It leaves existing migration status and issues unchanged. The earlier automatic checkpoint design below remains a future integration option. Revision 0003_reports adds reconciliation_reports with a UUID key, indexed migration foreign key, UTC creation time and versioned JSONB payload. Runtime roles have only INSERT and SELECT on it. Export follows persistence so a failed filesystem write does not erase the stored report.
+
+SQLite is opened read-only. Source and mapping SHA-256 fingerprints gate replay. PostgreSQL business rows and evidence share a read-only repeatable-read snapshot. The reference rules in validation/ share mapping schema validation, SQLAlchemy definitions and the email syntax library. They independently parse money and dates, classify records and assess relationships. No loader counters determine expected records. Conflicts can condition parent availability and force a historical limitation.
+
+The [verification guide](RECONCILIATION_GUIDE.md) defines status precedence, full and source scopes, privacy, typed financial units and exports. Financial comparisons use eligible keys only. Additional keys are a separate inventory check. Checks concern synthetic data and current state. No historical target snapshot is inferred.
+
 ## Phase III implementation and boundaries
 
 The CLI selects the banking profile and explicit environment. A SafeLoader subclass rejects duplicate keys. Mapping validation checks processing order, required targets, allowed source columns, code domains and transform compatibility before any target writes. A content digest identifies the mapping. SQLite mode=ro and an explicit read transaction provide a stable ordered snapshot. Do not edit the source or run external writers during migration. The file fingerprint assumes the project's ordinary SQLite journal mode.

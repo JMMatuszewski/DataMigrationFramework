@@ -1,5 +1,11 @@
 # AI-assisted development record
 
+## 2026-12-26 · Phase IV
+
+The owner approved independent verification and report persistence without changing existing development data. Codex inspected baseline files and role grants, captured six fingerprints, implemented independent reference checks and exports, and added 0003_reports for the architecture's immutable report JSON. The shared disposable fixture moved to tests/integration/conftest.py. Test-only schema owners introduced controlled errors including one-cent changes and forged audit evidence.
+
+An empty-data test omitted skipped and correctly failed accounting. Codex supplied the zero count and kept a separate negative assertion for missing evidence. Ruff identified long lines and formatting in new files, corrected before final verification. The complete tests and [CLI commands](../README.md#reconciliation) passed. Codex compared exported records to stored JSON, checked live fingerprints again and recorded [measured evidence](DEVELOPMENT_STATUS.md). No development migration, staging, commit or push.
+
 ## 2026-12-26 · Phase III
 
 The owner authorized ETL implementation, additive upgrades, isolated tests and two insert-only development runs. Codex inspected the clean Git baseline, roles, source fingerprint and counts, built the [ETL stages](ETL_GUIDE.md), mapping, audit schema, manager and CLI, and ran the commands in [README](../README.md). A patch failed to create the migration package directory. Codex inspected the partial result and created the missing directory and files. Ruff required explicit strict=False for final partial batches. An intentional PostgreSQL division-by-zero fault in an isolated test confirmed business rollback and durable failure diagnostics.

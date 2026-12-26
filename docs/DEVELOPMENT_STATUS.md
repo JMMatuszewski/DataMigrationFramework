@@ -1,5 +1,39 @@
 # Development status
 
+## 2026-12-26 · Phase IV
+
+Baseline main 5cdbdc3a283c9afeaccde01c39d1ea477f4f7776 was clean with 45 passing tests. Both healthy PostgreSQL 17.12 services advanced from 0002_history to 0003_reports. Alembic heads, current and check agreed for both environments. Runtime report privileges are SELECT and INSERT. No development ETL run occurred.
+
+The [README commands](../README.md#reconciliation) produced two full-scope PASS results against the same target snapshot. Both source and mapping digests matched. Each report directory under reports/<migration UUID>/<report UUID>/ contains verified JSON and five CSVs. Both show commands returned PASS. Exact historical target snapshots and the original insert/skip split cannot be independently reconstructed.
+
+| Migration UUID | Report UUID | Measured duration |
+| --- | --- | ---: |
+| 78dd6210-f1ab-4681-bf5e-d997147d97ad | b51b8241-c0ee-48b2-9c3a-8ecddb27c09f | 762 ms |
+| 341df317-a5ca-4a1c-8379-74a0ab1ccc87 | 9d87854e-c956-4bb6-8da5-5d34c5106704 | 819 ms |
+
+Each assessment independently classified 12,500 rows. All 771 eligible customers, 1,027 accounts and 6,735 transactions matched every mapped field. Rejections matched 229, 473 and 3,265 respectively. Of 3,967 rejected records, 588 had direct defects and 3,379 were blocked only by dependencies. No missing or unexpected keys, integrity failures or incorrect issue rows.
+
+Expected and observed amounts below are integer minor units. All differences were zero.
+
+| Currency | Accounts | Balance | Transactions | Credits | Signed debits | Net |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| PLN | 332 | 8388886083 | 2191 | 535576340 | -553552614 | -17976274 |
+| EUR | 328 | 8117985482 | 2143 | 512006817 | -514461826 | -2455009 |
+| USD | 367 | 9734386330 | 2401 | 598421503 | -607189429 | -8767926 |
+
+Before and after SHA-256 values matched. SQLite used raw bytes. PostgreSQL used ordered full-row representations.
+
+| Resource | SHA-256 |
+| --- | --- |
+| SQLite | 0c6d308cdb19336c51b6bdd8840574d60bd93b688c89eda1687f976e057bcdf9 |
+| Customers | c602684a7ff7723b5f7b77ee7a40a6ff8612510bf00714362bb3190efb777af9 |
+| Accounts | 2263ae6740b2e7b7a7fc3bd8aaf277193d0654b7de5ce8c9c3fe8405d0e8698e |
+| Transactions | 161b066d272797fcb966718e42b59c308b7578177c3ba7461a9bbda5f006a7c9 |
+| Two runs | 928fd66e2c3986290593f25cc8fc1d5393f895cf29023292a3e4257dda345666 |
+| 7,934 issues | 21072b903d924dbee19f3903eaa5487c89553e665649f7b7fcde98512cc896da |
+
+Python 3.13.0 and uv 0.13.15 retained the lock and 73 packages. uv lock --check, uv sync --locked and both Ruff checks passed. Unit 39, SQLite 2, PostgreSQL including ETL and reconciliation 15. Complete pytest suite 56 passed, coverage 95% (1,198/1,261). Test public business tables remained empty. Phase V requires explicit approval and provisioned isolated test services at head. Use the shared integration fixture and [guide](RECONCILIATION_GUIDE.md) as references.
+
 ## 2026-12-26 · Phase III
 
 Owner accepted the initial GitHub baseline 2c8ce0a5ed74ad61dfb69de3c86347a325bf7efe on main. Initial tree clean, 28 tests passing. Both empty PostgreSQL 17.12 targets advanced from 0001_banking to 0002_history with Alembic upgrade head. Both current revisions match heads and both check commands reported no new operations. Docker Compose services healthy. Final test public business counts remained zero.
