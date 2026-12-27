@@ -6,7 +6,21 @@ How can a migration preserve the right records and amounts when legacy data cont
 
 ![Read-only dashboard after migrating 650 synthetic rows](docs/assets/dashboard.png)
 
+## Evidence and scope
+
+The **1.0.0 candidate** is an educational milestone. See the [changelog](CHANGELOG.md), [study path](docs/STUDY.md) and [local review](docs/PHASE_VIII.md).
+
+- The clean demo loads 650 of 650 records. In a separate development exercise, 12,500 deliberately imperfect rows produced 8,533 target rows and 3,967 rejections. An invalid customer can also block accounts and their transactions. Replaying a migration adds history, so issue totals can exceed rejected source rows.
+- [Hosted Linux run 52020150494](https://github.com/JMMatuszewski/DataMigrationFramework/actions/runs/52020150494) passed both jobs at `07dcdf2`. All 125 cases passed, including 41 executable BDD cases and eight Chromium tests. Package coverage reached 91.30%. At the private checkpoint, hosted verification is pending. Follow the [CI run for the pushed commit](https://github.com/JMMatuszewski/DataMigrationFramework/actions/workflows/ci.yml) for its result.
+
 ## Try the isolated demo
+
+Clone with Git before following either installation path. Access requires repository permission while private.
+
+```powershell
+git clone https://github.com/JMMatuszewski/DataMigrationFramework.git
+Set-Location DataMigrationFramework
+```
 
 Use PowerShell at the repository root with Docker Desktop running Linux containers. This first-use sequence generates 650 deterministic records, loads them once, reconciles, checks six downloads and switches to read-only mode. Ordinary startup never seeds. The seed command checks an existing sample without replacing it. For a populated installation see [read-only startup](docs/QUICK_START.md).
 
@@ -48,7 +62,7 @@ flowchart LR
 
 - **Transfer** processes customers before accounts and transactions. YAML mappings, domain rules and database constraints protect keys, dates and relationships. An identical replay skips matching rows. Changed values produce conflicts.
 - **Verification** reclassifies source rows, compares keys and fields, then checks balances and transaction totals separately for PLN, EUR and USD in integer minor units. Equal totals can hide offsetting errors. Historical target snapshots remain unverified.
-- **Interface** provides 17 [REST operations](docs/API_GUIDE.md) under `/api/v1` and eight [dashboard pages](docs/DASHBOARD_GUIDE.md) for generation, migration, validation, finance, history, reports, BDD and overview. [View Swagger](docs/assets/swagger.png).
+- **Interface** provides 17 [REST operations](docs/API_GUIDE.md) under `/api/v1` and eight [dashboard pages](docs/DASHBOARD_GUIDE.md) for generation, migration, validation, finance, history, reports, BDD and overview. [View Swagger from the 0.1.0 development build](docs/assets/swagger.png).
 
 ## Project map and stack
 
@@ -62,7 +76,7 @@ flowchart LR
 
 The [CI workflow](.github/workflows/ci.yml) checks the lock, compatibility, Ruff, serial tests and 85% package coverage. A separate job builds and exercises the containers. See [hosted results and failure diagnosis](docs/CI_CD_GUIDE.md#hosted-verification). No image publishing or deployment is configured.
 
-This is an AI-assisted educational portfolio project for one trusted local operator. Requests are synchronous. There is no authentication, TLS, regulatory assessment or production integration. Use only synthetic records and loopback ports. **License pending**. MIT is proposed subject to owner approval and attribution. See [dependency notes](docs/CI_CD_GUIDE.md#license-review).
+This is an AI-assisted educational portfolio project for one trusted local operator. Requests are synchronous. There is no authentication, TLS, regulatory assessment or production integration. Use only synthetic records and loopback ports. The project uses the [MIT license](LICENSE). Third-party licenses still apply. The owner directed the specification and acceptance decisions. Codex assisted with implementation, debugging, review and verification. See the [engineering record](docs/AI_WORKFLOW.md). See [dependency notes](docs/CI_CD_GUIDE.md#license-review).
 
 ## Local application
 

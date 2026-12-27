@@ -8,15 +8,17 @@ uv run playwright install chromium --only-shell
 uv run pytest tests/unit -q
 uv run pytest tests/integration/test_sqlite.py -q
 uv run pytest tests/integration/test_postgres.py tests/integration/test_migration.py tests/integration/test_reconciliation.py -q
-uv run pytest tests/bdd --junitxml=reports/tests/bdd-results.xml -v
+$bdd = 'reports/tests/bdd-results.xml'
+if (Test-Path $bdd) { $bdd = "reports/tests/bdd-$([guid]::NewGuid()).xml" }
+uv run pytest tests/bdd --junitxml=$bdd -v
 uv run pytest tests/api --collect-only -q
 uv run pytest tests/api -q
 uv run pytest tests/e2e --collect-only -q
 uv run pytest tests/e2e -q --screenshot only-on-failure --output=.tmp/browser-results
-uv run pytest --cov=data_migration_framework --cov-report=term-missing --junitxml=reports/tests/phase-vi.xml -q
+uv run pytest --cov=data_migration_framework --cov-report=term-missing --junitxml=reports/tests/local-$([guid]::NewGuid()).xml -q
 ```
 
-Generate the BDD XML on a fresh checkout before running browser tests. The browser fixture copies this local evidence into a temporary directory. The application never executes pytest. Keep the two XML names separate. The full suite includes the BDD tests but is not a BDD-only report.
+The commands preserve existing bdd-results.xml. Additional runs use unique filenames and do not refresh the original browser fixture. Generate the BDD XML on a fresh checkout before running browser tests. The browser fixture copies this local evidence into a temporary directory. The application never executes pytest. Keep the two XML names separate. The full suite includes the BDD tests but is not a BDD-only report.
 
 ## Follow a browser test
 

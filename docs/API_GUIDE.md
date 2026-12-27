@@ -1,6 +1,6 @@
 # Local REST API
 
-Run from the repository root with the development database provisioned and the local credentials configured. The API uses the existing runtime role. The synthetic demonstration has no authentication or TLS. Keep both services on loopback and use a trusted workstation. Swagger UI uses external static assets. OpenAPI JSON is available locally even if those assets are offline.
+Run from the repository root with the development database provisioned and the local credentials configured. The API uses the existing runtime role. The synthetic demonstration has no authentication or TLS. Schema and pagination limits apply after parsing. There is no request body byte cap. Keep both services on loopback and use a trusted workstation. Swagger UI uses external static assets. OpenAPI JSON is available locally even if those assets are offline.
 
 ```powershell
 uv run python run.py --read-only

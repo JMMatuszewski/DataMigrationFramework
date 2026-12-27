@@ -1,6 +1,8 @@
 [project]
 name = "data-migration-framework"
-version = "0.1.0"
+version = "1.0.0"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.13,<3.14"
 dependencies = [
     "gherkin-official", "sqlalchemy>=2,<3", "alembic", "psycopg[binary]>=3,<4", "pandas",

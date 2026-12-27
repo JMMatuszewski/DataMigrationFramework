@@ -74,7 +74,9 @@ uv run pytest tests/bdd --collect-only -q
 uv run pytest tests/bdd -m idempotency -v
 uv run pytest tests/bdd/test_reconciliation.py::test_a_correct_migration_reconciles_every_eligible_row -v
 uv run pytest tests/bdd -m "financial and negative" -v
-uv run pytest tests/bdd --junitxml=reports/tests/bdd-results.xml -v
+$bdd = 'reports/tests/bdd-results.xml'
+if (Test-Path $bdd) { $bdd = "reports/tests/bdd-$([guid]::NewGuid()).xml" }
+uv run pytest tests/bdd --junitxml=$bdd -v
 ```
 
 The idempotency marker selects its single feature. Use the collected node ID to run an individual scenario. For a parameterized test, quote the complete node ID including brackets. A feature must be bound to a Python module before it can appear in collection.

@@ -56,4 +56,6 @@ Verify with docker compose config --quiet, docker compose build, docker compose 
 
 ## Phase VIII — Final Review, Verification and Release Preparation
 
+The [review record](PHASE_VIII.md) covers VIII.1 architecture and correctness, VIII.2 security and dependencies, VIII.3 isolated installation, VIII.4 portfolio documentation and VIII.5 local release preparation. VIII.6 authorizes staging the 18 reviewed files, one private commit and push, then verification of the resulting CI jobs and artifact. Tags, visibility changes and public release remain outside scope.
+
 Review requirements, tracked artifacts and AI record. Rehearse all sizes, mixed defects, replay, conflict, rollback and exports. Run uv lock --check, uv run ruff check ., uv run ruff format --check ., uv run pytest --cov=data_migration_framework --cov-report=term-missing and git status --short. Accept when required suites pass without unexplained skips, evidence matches reports, secrets and runtime data are excluded and all MVP requirements are accounted for. Report measured performance, coverage, limitations and release readiness. No automatic commit, push or publication.

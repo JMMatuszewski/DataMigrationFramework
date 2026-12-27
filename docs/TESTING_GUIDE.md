@@ -18,8 +18,10 @@ if (!(Test-Path reports/tests/bdd-results.xml)) {
     uv run pytest tests/bdd -q --junitxml=reports/tests/bdd-results.xml
     if ($LASTEXITCODE) { throw 'BDD failed' }
 }
-$env:COVERAGE_FILE = 'reports/tests/phase-vii.coverage'
-uv run pytest -q --tb=short --cov=data_migration_framework --cov-report=term --cov-report=xml:reports/tests/phase-vii-coverage.xml --cov-fail-under=85 --junitxml=reports/tests/phase-vii.xml --screenshot only-on-failure --tracing retain-on-failure --output=.tmp/phase-vii-browser
+$run = "local-$([guid]::NewGuid())"
+$env:COVERAGE_FILE = "reports/tests/$run.coverage"
+uv run pytest -q --tb=short --cov=data_migration_framework --cov-report=term --cov-report=xml:reports/tests/${run}-coverage.xml --cov-fail-under=85 --junitxml=reports/tests/${run}.xml --screenshot only-on-failure --tracing retain-on-failure --output=.tmp/${run}-browser
+Remove-Item Env:COVERAGE_FILE
 docker compose stop postgres-test
 ```
 

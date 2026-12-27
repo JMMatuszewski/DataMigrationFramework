@@ -1,5 +1,9 @@
 # Development status
 
+## 2026-12-27 - Phase VIII.1 through VIII.5
+
+[Local 1.0.0 candidate review](PHASE_VIII.md) completed with non-blocking limitations. Windows passed 124 with one intentional Linux skip. Isolated Linux passed 125. Both cleared 85% coverage and preserved the hosted identifiers. Fresh native and Docker installations passed. Protected fingerprints matched. The [corrective hosted run](CI_CD_GUIDE.md#hosted-verification) passed on 07dcdf2. The owner accepted all 44 criteria and authorized VIII.6. At commit time, hosted verification is pending the private push. Check the resulting run for this exact SHA. Public release remains a separate decision. See [draft notes](RELEASE_NOTES.md) and [study path](STUDY.md).
+
 ## 2026-12-26 - Phase VII.2 launcher verification
 
 Phase VII.1 published 6d3af6d. [Run 52017670136](https://github.com/JMMatuszewski/DataMigrationFramework/actions/runs/52017670136) passed Docker verification and failed the test job with seven Chromium setup errors, 109 passes and 91.18% coverage. The original archive remains under ignored reports/tests/phase-vii-1-ci/52017670136.

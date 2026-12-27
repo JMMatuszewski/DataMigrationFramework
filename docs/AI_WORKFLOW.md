@@ -1,5 +1,15 @@
 # AI-assisted development record
 
+## 2026-12-27 - Phase VIII.1 through VIII.5
+
+The owner authorized local release preparation and confirmed the 2026 Jacek Matuszewski MIT notice. Codex reviewed the repository, audited history and OSV results, rehearsed clean installs and prepared documentation, license and 1.0.0 metadata. See [commands, evidence, limitations and follow-up](PHASE_VIII.md). No source, tests, workflow or frozen revisions changed.
+
+The initial fingerprint script assumed the bootstrap database name and mishandled empty psql output. It was rerun against dmf_demo with quiet output before testing. The GitHub connector returned 404 and gh was absent. Read-only API calls using existing local authentication confirmed visibility and job results. The disposable Linux runner needed libatomic1 for Playwright. A direct server port of 5434 triggered the expected identity refusal. A private loopback relay forwarded 5434 to 5432, preserving the guard. The retry reused the empty output directory after a directory creation error. Windows fixture schemas were checked before teardown. The temporary Linux database used tmpfs. Docker reported a jobs extension warning during Windows teardown, so resources were inventoried separately.
+
+## Phase VIII.6 - Private checkpoint
+
+The owner accepted the existing author and committer metadata, approved 1.0.0 and authorized one commit and push to private main. Public visibility and publication remain separate decisions. Codex rechecked the baseline, started Docker Desktop after the engine was unavailable and recorded candidate hashes. The 57 original comparisons matched. The extended inventory covers 67 entries including prior candidate evidence and credential volumes. The Windows pytest run passed 124 cases in 238.68 seconds with the expected Linux skip and two existing warnings. XML comparison confirmed all identifiers and 1731/1897 statements (91.25%). The uv checks, Ruff (98 files), actionlint, both Alembic comparisons, read-only launcher and rebuilt Compose demo verification passed. No fixture schemas remained and all 67 fingerprints matched. The GitHub connector returned 404, so the checkpoint uses the existing authenticated API access. Hosted CI and artifact inspection follow the push. The completion report records the post-push result without a second commit.
+
 ## 2026-12-26 - Phase VII.1 and VII.2
 
 The owner authorized the Phase VII publication and then a single corrective commit and push. Codex inspected the failed push run and its digest-verified artifact 17939790397. Seven browser fixtures failed on launcher.py line 57 with errno 98. The original remote socket table was unavailable.
